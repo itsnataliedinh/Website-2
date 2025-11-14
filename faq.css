@@ -1,0 +1,229 @@
+html{
+   font-family: "Arial", sans-serif;
+   background-image:linear-gradient(to bottom, rgb(239, 252, 255), rgb(175, 191, 195), rgb(64, 76, 80));
+ } 
+body{         
+   margin: 0%;               
+}
+main {
+    max-width: 750px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    margin-top: 2%;
+}
+header{
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background-color: black;
+    padding: 1% 2% 1% 2%;
+}
+.whole-nav-bar{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+#nav-left{
+    display: flex;
+    justify-content: space-between;  
+    align-items: center;
+}
+#nav-right{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#nav-right a{
+    font-size: 1.5rem;
+    padding: 8px 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+}
+#nav-right a:hover{
+    font-size: 1.65rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgb(224, 210, 62);
+}
+#nav-left a{
+   font-size: 1.5rem;
+   font-weight: 600;
+    padding: 8px 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color:rgb(224, 210, 62);
+}
+#nav-left a:hover{
+    font-size: 1.65rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgb(255, 246, 148);
+    filter: brightness(125%);
+}
+/* --------- */
+/* main starts */
+h2{
+    color: #930606;
+}
+h3{
+    margin-top: 6%;
+    margin-bottom: 2%;
+}
+p {
+    font-size: 1.2rem;
+    line-height: 2rem;
+}
+.question{
+    margin-top: 12%;
+    z-index: 0;
+    position: relative;
+}
+#whatIsAqi p{
+    margin-top: 1rem;
+}
+#scale-box{
+  width: 750px;
+  height: 25px;
+  background-image: linear-gradient(to right, #00ae40, #ffff07, #ff9a35, #fc0303, #9900ce, #980333);
+  border-radius: 10%;
+}
+#numbers{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 1.5%;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+table{
+    margin-top: 5%;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: aliceblue;
+    border-radius: 3%;
+}
+th, td {
+  padding: 2.5%;
+  padding-left: 4%;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+th{
+    text-align: center;
+    font-size: 1.3rem;
+}
+td{
+    font-size: o.8rem;
+}
+/* color code items in table to match legend (home) */
+#co td:first-child {
+    color: #749b0a;
+    font-weight: bold;
+}
+#o3 td:first-child {
+    color: #15539f;
+    font-weight: bold;
+}
+#pm2_5 td:first-child {
+    color: #ae0a0a;
+    font-weight: bold;
+}
+#pm10 td:first-child{
+    color: #e99221;
+    font-weight: bold;
+}
+#so2 td:first-child {
+    color: #847d1d;
+    font-weight: bold;
+}
+#no2 td:first-child {
+    color: #5e0288;
+    font-weight: bold;
+}
+.bubble{
+    background-color: rgb(255, 255, 255);
+    opacity: 12%;
+    border-radius: 4%;
+    filter: blur(6px);
+
+    position: absolute;/*layering */
+    z-index: -5;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    max-width: 740px;
+    padding: 5%;
+    padding-bottom: 0%;
+}
+.question:nth-of-type(5) .bubble{
+    opacity: 20%;
+}
+.question:nth-of-type(6) .bubble{
+    opacity: 35%;
+    filter: drop-shadow(rgb(225, 234, 238));
+    filter: blur(10px);
+    padding-top: 8%;
+}
+.question:nth-of-type(6){
+    margin-top: 20%;
+}
+#links p{
+    margin-top: 0.3rem;
+    margin-bottom: -0.8%;
+}
+#links a {
+    color:rgb(45, 58, 93)  
+}
+#links a:hover{
+    color:rgb(13, 61, 191)
+}
+#links a::after {
+    color:rgb(11, 16, 32)  
+}
+
+ul {
+    margin-top: 7%;
+}
+li{
+    margin-top: 2.5%;
+    font-size: 1.2rem;
+    line-height: 1.8rem;
+}
+.footerText {
+    margin: 0 auto;
+    margin: 15% 3% 0% 3%;
+    padding: 2% 0% 2% 0%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.footerText p{
+    color: #b4b4b4;
+    margin-top: 0.8%;
+    margin-bottom: 1.5%;
+    font-size: 1.2rem;
+}
+footer{
+    background-image:linear-gradient(to bottom, rgb(64, 76, 80,)  rgb(30, 42, 46));
+}
+.footerText a{
+    text-decoration: none;
+    color: #ddd;
+}
+.footerText a:hover{
+    font-size: 1.2rem;
+    filter:drop-shadow(5px 5px 8px rgba(0, 0, 0, 0.5))
+}
+
+ 

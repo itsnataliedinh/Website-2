@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Visualization</title>
+    <link href="faq.css" rel="stylesheet">
+  </head>
+
+<body>
+
+  <header>
+        <div class="whole-nav-bar">
+          <div id="nav-left">
+            <a href="index.html">Live Air Quality Visualizer</a>
+          </div>
+          <div id="nav-right">
+            <a href="faq.html">FAQs</a>
+          </div>
+        </div>
+  </header>
+
+  <main>
+        <section class="question">
+            <div id=whatIsAqi>
+                <h2>What is Air Quality Index?</h2>
+
+                <p>Air Quality Index (AQI) is a number that tells you how clean or polluted the air is and whether it might affect your health. It's measured on a scale of 1-5.</p>
+                <p>Lower number = cleaner air </p>
+                <p>Higher number = more pollution, more risky to breathe</p>
+
+                <div class="aqiVisual">
+                    <div id="scale-box">  <!-- need to draw gradient box in css --></div>
+                    <!-- need to display numbers and use flex layout: -->
+                    <div id="numbers">
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="question">
+            <div id="aqiMeasure">
+                <h2>What does AQI measure?</h2>
+
+                <p>It doesn’t measure just one thing. It looks at the 5 main outdoor air pollutants.</p>
+                
+                <div class="pollutantTypes">
+                <table id="MoreInfo">
+                    <tr>
+                        <th>Pollutant</th>
+                        <th>Comes from</th>
+                    </tr>
+                    <tr id="co">
+                        <td><p>Carbon Monoxide (CO)</p></td>
+                        <td><p>Cars, fires, gas-powered machines</p></td>
+                    </tr>
+                    <tr id="o3">
+                        <td><p>Ground-level ozone (O3)</p></td>
+                        <td><p>Car exhaust, factories</p></td>
+                    </tr>
+                    <tr id="pm2_5">
+                        <td><p>PM2.5 (particulate matter 2.5 microns)</p></td>
+                        <td><p>Wildfire smoke, car exhaust, burning wood, factories</p></td>
+                    </tr>
+                    <tr id="pm10">
+                        <td><p>PM10 (dust & bigger particulate matter)</p></td>
+                        <td><p>Construction dust, roads, pollen</p></td>
+                    </tr>
+                    <tr id="so2">
+                        <td><p>Sulfur Dioxide (So2)</p></td>
+                        <td><p>Power plants, burning coal/oil</p></td>
+                    </tr>
+                    <tr id="no2">
+                        <td><p>Nitrogen Dioxide (NO2)</p></td>
+                        <td><p>Cars, power plants, industrial emissions</p></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="question">
+            <div class="impactsAqi">
+                <h2>What impacts AQI?</h2>
+
+                <p>While increased vehicle emission, agriculture, and industrial activity, like manufacturing and fossil fuel, can increase air pollutants, weather also affects our air quality.</p>
+                
+                <ul>
+                    <li><strong>Wind:</strong> High wind speed disperses pollutants, improving air quality, while stagnant conditions allow them to accumulate. </li>
+                    <li><strong>Sunlight:</strong> High temperatures can speed up chemical reactions that form more ozone, creating a "smog" that lowers visibiliy.</li>
+                    <li><strong>Precipitation:</strong> Rain can "wash" and disperse pollutants out of the air. This can improve air quality, but the pollutants combined with rain can create acid precipitation that can affect ground water.</li>
+                </ul>
+            </div>
+            <div class="bubble"></div>
+        </section>
+
+        <section class="question">
+            <div id="health">
+                <h2>What are the health impacts?</h2>
+
+                <h3>Worsened Respiratory Health </h3>
+                <p>Particulate Matter (both PM2.5 and PM10), nitrogen dioxide, sulfur dioxide, and ozone all worsen repiratory functions and aggrevates asthma conditions. Those who are more vulnerable can experience symptoms, including coughing, throat irritation, shortness of breath, wheezing, and increased risk of respiratory infections. </p>
+
+                <h3>Carbon Monoxide</h3>
+                <p>Carbon Monoxide often makes up the highest concentration of pollutants in the air. CO can bind with hemoglobin in the blood, reducing oxygen delivery to organs. High level of intake can result in headaches, dizziness, confusion, and impired vision. </p>
+                </div>
+            <div class="bubble"></div>
+        </section>
+
+        <section class="question">
+            <div id="dangerous">
+                <h2>Which is the most dangerous polllutant?</h2>
+
+                <p>Particulate Matter is often regarded at the most dangerous, but espeiclaly PM2.5 due to its micro size. They’re 30x smaller than a strand of hair and can travel deep into your lungs and can enter your bloodstream. They increase inflammation in the respiratory system and long term exposure increases risks of heart diease and lung cancer. </p>
+            </div>
+            <div class="bubble"></div>
+            
+           
+        </section>
+
+        <section class="question">
+            <div id="links">
+                <h2>Our health and environment matters.</h2>
+                <h3>Want to learn more?</h3>
+                <p>Go to U.S. Environmental Protection Agency's open data, <a href="https://www.airnow.gov/">Air Now.</a></p>
+                <p>Our data is using <a href="https://openweathermap.org/api/air-pollution">Openweather API.</a></p>
+                <h3>Organizations to know about</h3>
+                <p>The <a href="https://www.cleanairfund.org/"> Clean Air Fund</a></p>
+                <p>Climate and Clean Air Coalition <a href="https://www.ccacoalition.org/" target="_blank">(COCA)</a></p>
+            </div>
+            <div class="bubble"></div>
+             
+        </section>
+
+  </main>
+
+
+</body>
+
+<footer>
+    <section class="footerText">
+        <div>
+            <a href= index.html ><strong> Air Quality Visualizer</strong></a>
+            <p>Created 2025</p>
+        </div>
+        <div>
+            <p>Natalie Dinh</p>
+        </div>
+    </section>
+</footer>

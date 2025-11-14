@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Visualization</title>
+    <link href="styles.css" rel="stylesheet">
+  </head>
+
+<body>
+
+  <header>
+        <div class="whole-nav-bar">
+          <div id="nav-left">
+            <a href="index.html">Live Air Quality Visualizer</a>
+          </div>
+          <div id="nav-right">
+            <a href="faq.html">FAQs</a>
+          </div>
+        </div>
+  </header>
+
+    <div id="searchBar">
+      <input id="cityInput" type="text" placeholder="Enter city name..." />
+      <button id="searchButton">Search</button>
+    </div>
+
+    <div class="aqiLabel">
+      <div id="aqiBackdrop">
+        <div class="cityName"></div>
+        <div class="aqiLevel"></div>
+        <div id="majorPollutant"></div>
+      </div>
+    </div>
+
+    <div id="warningBackdrop">
+      <!-- use JS to show text: wear mask warning if AQI===5 -->
+       <div id="warningText"> </div>
+    </div>
+
+    <div class="allSidebars">
+
+      <div class="sidebar">
+        <p class="keyTitle">Air Quality Index (1-5)</p>
+        <table id="indexKey">
+          <tr>
+            <td>1</td>
+            <td><p>Good</p></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><p>Fair</p></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><p>Moderate</p></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><p>Poor</p></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><p>Very Poor</p></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="sidebar">
+        <table id="particleKey">
+            <p class="keyTitle">Pollutant Concentration </p>
+            <p class="instructions"> Toggle list to filter by type</p>
+            <tr data-type="so2">
+                <td><span class="circle"></span></td>
+                <td><p>Sulfur Dioxide (SO2)</p></td> 
+                <td class="concentration">--</td>
+            </tr>
+            <tr data-type="no2">
+                <td><span class="circle"></span></td>
+                <td><p>Nitrogen Dioxide (NO2)</p></td>
+                <td class="concentration">--</td>
+            </tr>
+            <tr data-type="pm10">
+                <td><span class="circle"></span></td>
+                <td><p>Particulate Matter (PM10)</p></td>
+                <td class="concentration">--</td>
+            </tr>
+            <tr data-type="pm2_5">
+                <td><span class="circle"></span></td>
+                <td><p>Particulate Matter (PM2.5)</p></td>
+                <td class="concentration">--</td>
+            </tr>
+            <tr data-type="o3">
+                <td><span class="circle"></span></td>
+                <td><p>Ozone (O3)</p></td>
+                <td class="concentration">--</td>
+            </tr>
+              <tr data-type="co">
+                <td><span class="circle"></span></td>
+                <td><p>Carbon Monoxide (CO)</p></td>
+                <td class="concentration">--</td>
+            </tr>
+
+        </table>
+      </div>
+    </div>
+
+     <div id="Summary"></div>
+    </div>
+
+    <canvas id="particleCanvas"></canvas>
+
+</body>
+
+<footer>
+  <img src="images/skyline.png" alt="city skyline">
+</footer>
+
+<script src="script.js" defer></script>
+
+</html>

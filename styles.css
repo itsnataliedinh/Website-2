@@ -1,0 +1,273 @@
+html{
+   font-family: "Arial", sans-serif;
+   background-color: rgb(230, 248, 252);
+ } 
+body{         
+   margin: 0%;               
+}
+header{
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background-color: black;
+    padding: 1% 2% 1% 2%;
+}
+.whole-nav-bar{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+#nav-left{
+    display: flex;
+    justify-content: space-between;  
+    align-items: center;
+}
+#nav-right{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#nav-right a{
+    font-size: 1.5rem;
+    padding: 8px 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+}
+#nav-right a:hover{
+    font-size: 1.65rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgb(224, 210, 62);
+}
+#nav-left a{
+   font-size: 1.5rem;
+   font-weight: 600;
+    padding: 8px 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color:rgb(224, 210, 62);
+}
+footer img{
+   position: fixed;
+   bottom: 0;
+   left: 0;
+   width: 100%;
+   height: auto;
+   opacity: 75%;
+   z-index: 1;
+}
+#searchBar{
+   padding-top: 4%;
+   padding-left: 4%;
+   z-index: 15;
+}
+#cityInput{ /* connect input + button into 1 shape */
+   border: 1px solid #ccc;
+   border-radius: 25px 0 0 25px; /* right side round only */
+   padding: 10px 42px;
+   scale: 1.25;
+}
+#searchButton{
+   border: none;
+   border-radius: 0 25px 25px 0; /* right side round only */
+   padding: 10px 30px;
+   background: #222;
+   color: white;
+   cursor: pointer;
+   scale: 1.25;
+   z-index: 15;
+}
+.aqiLabel{
+   width: 100%;
+   display: flex;
+   justify-content: center;
+   margin-top: 2rem;
+   position: relative;
+   z-index: 25;
+}
+#aqiBackdrop {
+   display: none; 
+   background: rgba(255, 255, 255, 0.95); /* transparent white bubble*/
+   border: 1px solid #b3b3b3;
+   border-radius: 12px;
+   padding: 1rem 2rem;
+   box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+   text-align: center;
+   max-width: 450px;
+}
+.aqiLabel .cityName{
+   font-size: 1.6rem;
+   margin-bottom: 0.8rem;
+   font-weight: 600;
+}
+.aqiLabel .aqiLevel{
+   font-size: 2.4rem;
+   margin-bottom: 0.5rem;
+   font-weight: 500;
+}
+#majorPollutant {
+  margin-top: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #333;
+}
+#warningBackdrop { 
+   /* same style as aqiBackdrop */
+   position: fixed; /*required to layer on top of canvas, since canvas is fixed-- override */
+   top: 30rem;
+   left: 50%;
+   transform: translateX(-50%);
+
+   display: none; 
+   margin: 1rem auto;
+   padding: 0.8rem 0.6rem;
+   background: #9b0505;
+   opacity: 90%;
+   border: 3px solid #9b0505;
+   border-radius: 12px;
+   box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+   text-align: center;
+   max-width: 485px;
+   z-index: 50;
+}
+#warningText{
+   color: rgb(255, 255, 255);
+   font-size: 1.4rem;
+   font-weight: 600;
+   text-align: center;
+   z-index: 50;
+}
+.allSidebars{
+   position: fixed;         
+   right: 1.5rem;
+   top: 10rem; 
+   display: flex;
+   flex-direction: column; /* stack vertically */
+   gap: 2rem;               
+   align-items: left;
+   z-index: 10; 
+   /* ensure legends top of animation */
+}
+.sidebar{
+   background: rgb(253, 255, 255);
+   border: 1px solid #b3b3b3;
+   border-radius: 12px;
+   padding: 1rem;
+   padding-top: 0.25rem;
+   box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+}
+.keyTitle{
+   font-weight: 700;
+   line-height: 0.6rem;
+   font-size: 1.2rem;
+   margin-bottom: 0.8rem;
+}
+.instructions{
+   font-size: 0.9rem;
+   font-weight: 500;
+   margin-top: 0.3rem;
+}
+table{
+   width: 100%;
+   border-collapse: collapse;
+}
+th{
+   text-align: left;
+   padding-bottom: 0.4rem;
+   font-size: 0.9rem;
+}
+td{
+   padding: 0.2rem 0.4rem 0.2rem 0;
+   font-size: 0.85rem;
+   line-height: 0.8;
+   white-space: normal; /* prevents text overflow */
+   
+}
+td p{
+   margin: 0;
+   line-height: 1rem;
+}
+#indexKey td:nth-child(odd){ /*bold only the # */
+   font-weight: 600;
+   font-size: 1rem;
+}
+/* Pollutant LEGEND*/
+.circle{
+   height: 1rem;
+   width: 1rem;
+   border-radius: 50%;
+   display: inline-block;
+   margin-right: 0.4rem;
+   flex-shrink: 0; /* make sure circle doesn’t compress */
+}
+/* must select row # not circle # (since circle is nestled, row is direct child of table parent--must be a more convenient way? */
+#particleKey tr:nth-child(1) .circle{
+   background: #EBE048;
+}
+#particleKey tr:nth-child(2) .circle{
+   background: #5e0288;
+}
+#particleKey tr:nth-child(3) .circle{
+   background: #e99221;
+}
+#particleKey tr:nth-child(4) .circle{
+   background: #ae0a0a;
+}
+#particleKey tr:nth-child(5) .circle{
+   background: #15539f;
+}
+#particleKey tr:nth-child(6) .circle{
+   background: #a1d905;
+}
+#particleKey tr.disabled { 
+   /* makes text grey when not active, still viewable by user to switch */
+   opacity: 0.4;
+   filter: grayscale(100%);
+   cursor: pointer;
+}
+#particleKey tr {
+   cursor: pointer;
+   transition: opacity 0.2s;
+}
+
+#pollutantSummary {
+  margin-top: 0.75rem;
+  border-top: 1px solid #ddd;
+  padding-top: 0.5rem;
+  font-size: 0.8rem;
+}
+#pollutantSummary .summaryTitle {
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+#pollutantSummary ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+#pollutantSummary li {
+  margin-bottom: 0.15rem;
+}
+#pollutantSummary .pollutant-name {
+  font-weight: 600;
+}
+
+#particleCanvas { /* use canvas to animate */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 5;
+  filter: blur(1px);
+}
+  
+  
